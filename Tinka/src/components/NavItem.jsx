@@ -13,6 +13,7 @@ import {
   FaAngleUp,
   FaArrowRight,
   FaPhoneAlt,
+  FaMapMarkerAlt,
   FaFacebookF,
   FaInstagram,
   FaYoutube,
@@ -91,115 +92,57 @@ const NavItem = () => {
         }
       }}
     >
-      <div className="bg-[#005ab0] text-white" data-home-utility>
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-3 gap-y-3 px-4 py-3 text-xs max-sm:flex-col max-sm:justify-center max-sm:gap-y-2 max-sm:px-4 max-sm:py-3 max-sm:text-center sm:px-8 lg:px-12">
-          <div className="shrink-0 leading-5 max-sm:text-center">
-            <span className="block whitespace-nowrap font-semibold">
+      <div data-home-utility>
+        <div className="bg-[#005ab0] text-white">
+          <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 px-4 py-1 sm:px-8 lg:px-12">
+            <p className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-green-400" aria-hidden="true" />
               Now accepting new patients
-            </span>
-          </div>
-          <div className="flex flex-1 flex-wrap justify-center gap-x-3 gap-y-3 leading-5 max-sm:w-full max-sm:flex-none">
-            <div className="min-w-0 max-sm:text-center">
-              <Link
-                to="/psychiatric-provider-herndon-va"
-                className="block whitespace-nowrap hover:underline"
-              >
-                <span className="block font-semibold">
-                  585 Grove St, Suite 145, Herndon, VA 20170
-                </span>
-              </Link>
-              <a
-                href="tel:+15713498285"
-                className="inline-flex min-h-8 items-center gap-2 font-semibold hover:underline max-sm:min-h-0"
-              >
-                <FaPhoneAlt aria-hidden="true" />
-                571-349-8285
-              </a>
-            </div>
-            <div
-              className={`${showAllLocations ? "max-sm:block" : "hidden"} min-w-0 md:block`}
-            >
-              <Link
-                to="/dc-psychiatrist"
-                className="block whitespace-nowrap hover:underline"
-              >
-                <span className="block font-semibold">
-                  4315 50th Street NW, Suite 100, Washington, DC 20016
-                </span>
-              </Link>
-              <a
-                href="tel:+12029334300"
-                className="inline-flex min-h-8 items-center gap-2 font-semibold hover:underline max-sm:min-h-0"
-              >
-                <FaPhoneAlt aria-hidden="true" />
-                202-933-4300
-              </a>
-            </div>
-            <div
-              className={`${showAllLocations ? "max-sm:block" : "hidden"} min-w-0 md:block`}
-            >
-              <Link
-                to="/maryland-psychiatrist"
-                className="block whitespace-nowrap hover:underline"
-              >
-                <span className="block font-semibold">
-                  5457 Twin Knolls Road, Suite 300, Columbia, MD 21045
-                </span>
-              </Link>
-              <a
-                href="tel:+14432956600"
-                className="inline-flex min-h-8 items-center gap-2 font-semibold hover:underline max-sm:min-h-0"
-              >
-                <FaPhoneAlt aria-hidden="true" />
-                443-295-6600
-              </a>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-3 max-sm:justify-center">
-            <div className="flex items-center gap-1" aria-label="Social media">
+            </p>
+            <div className="flex shrink-0 items-center" aria-label="Social media">
               {[
-                [
-                  "Facebook",
-                  "https://www.facebook.com/tinkahealthservices",
-                  FaFacebookF,
-                ],
-                [
-                  "Instagram",
-                  "https://www.instagram.com/tinkahealthservices/",
-                  FaInstagram,
-                ],
+                ["Facebook", "https://www.facebook.com/tinkahealthservices", FaFacebookF],
+                ["Instagram", "https://www.instagram.com/tinkahealthservices/", FaInstagram],
                 ["X", "https://x.com/Tinkahealthserv", FaXTwitter],
-                [
-                  "YouTube",
-                  "https://www.youtube.com/@TinkaHealthServices",
-                  FaYoutube,
-                ],
+                ["YouTube", "https://www.youtube.com/@TinkaHealthServices", FaYoutube],
               ].map(([label, href, Icon]) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  title={label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-md hover:bg-white/15 focus-visible:outline focus-visible:outline-2"
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer"
+                  className="flex h-9 w-8 items-center justify-center rounded-md hover:bg-white/15 focus-visible:outline focus-visible:outline-2 sm:w-10">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
-            <GoogleReviewBadge
-              theme="dark"
-              className="shrink-0 !bg-transparent !border-none !shadow-none !px-0"
-            />
           </div>
-          <button
-            type="button"
-            onClick={() => setShowAllLocations((isOpen) => !isOpen)}
-            className="hidden min-h-8 items-center whitespace-nowrap underline underline-offset-4 hover:text-blue-100 max-sm:inline-flex max-sm:min-h-0"
-          >
-            {showAllLocations ? "Hide locations" : "View all locations"}
-          </button>
+        </div>
+        <div className="border-b border-[#d7e7f5] bg-white text-[#06192f]">
+          <div className="mx-auto grid max-w-[1600px] grid-cols-1 px-4 py-3 sm:grid-cols-2 sm:gap-y-4 sm:px-8 lg:grid-cols-[1fr_1.2fr_1.2fr_auto] lg:gap-y-0 lg:px-12 lg:py-5">
+            {[
+              { city: "Herndon, VA", street: "585 Grove St, Suite 145", area: "Herndon, VA 20170", phone: "571-349-8285", tel: "+15713498285", to: "/psychiatric-provider-herndon-va" },
+              { city: "Washington, DC", street: "4315 50th Street NW, Suite 100", area: "Washington, DC 20016", phone: "202-933-4300", tel: "+12029334300", to: "/dc-psychiatrist" },
+              { city: "Columbia, MD", street: "5457 Twin Knolls Road, Suite 300", area: "Columbia, MD 21045", phone: "443-295-6600", tel: "+14432956600", to: "/maryland-psychiatrist" },
+            ].map((location, index) => (
+              <div key={location.city}
+                className={`min-w-0 ${index > 0 ? (showAllLocations ? "mt-3 border-t border-[#d7e7f5] pt-3 sm:mt-0 sm:border-t-0 sm:pt-0" : "hidden sm:block") : ""} ${index > 0 ? "lg:border-l lg:border-[#d7e7f5] lg:pl-5" : ""} lg:pr-5`}>
+                <Link to={location.to} className="group flex items-start gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#005ab0]">
+                  <FaMapMarkerAlt className="mt-1 h-5 w-5 shrink-0 text-[#005ab0]" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <span className="block text-base font-bold group-hover:text-[#005ab0]">{location.city}</span>
+                    <span className="mt-1 block text-xs leading-5 text-slate-600 xl:text-sm">{location.street}<br />{location.area}</span>
+                  </div>
+                </Link>
+                <a href={`tel:${location.tel}`} className="ml-8 mt-1 inline-flex min-h-8 items-center gap-2 rounded-sm text-sm font-bold text-[#005ab0] underline decoration-[#9fc8ee] underline-offset-4 hover:decoration-[#005ab0] focus-visible:outline focus-visible:outline-2">
+                  <FaPhoneAlt className="h-3 w-3" aria-hidden="true" />{location.phone}
+                </a>
+              </div>
+            ))}
+            <div className="mt-2 flex items-center justify-between gap-3 sm:mt-0 lg:border-l lg:border-[#d7e7f5] lg:pl-5">
+              <GoogleReviewBadge theme="light" className="shrink-0 !rounded-none !border-0 !bg-transparent !px-0 !shadow-none" />
+              <button type="button" onClick={() => setShowAllLocations((isOpen) => !isOpen)} aria-expanded={showAllLocations}
+                className="min-h-10 rounded-sm text-xs font-semibold text-[#005ab0] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 sm:hidden">
+                {showAllLocations ? "Hide locations" : "View all locations"}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <div className="relative h-20 bg-[#f1f2f6] px-4 hover:bg-white md:px-8 xl:px-16">
