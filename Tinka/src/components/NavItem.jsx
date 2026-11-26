@@ -1,6 +1,7 @@
 import {
   memo,
   useCallback,
+  useEffect,
   useMemo,
   useState,
   useLayoutEffect,
@@ -37,13 +38,47 @@ const shortenName = (name) => shortNames[name] || name;
 
 const NavItem = () => {
   const headerRef = useRef(null);
+  const utilityRef = useRef(null);
+  const [utilityHidden, setUtilityHidden] = useState(false);
+
+  useEffect(() => {
+    let anchorY = Math.max(0, window.scrollY);
+    let frameId = 0;
+    const updateScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      const delta = y - anchorY;
+      if (y <= 24) {
+        setUtilityHidden(false);
+        anchorY = y;
+      } else if (Math.abs(delta) >= 10) {
+        // Do not slide a focused contact link out of keyboard users' reach.
+        const utilityHasFocus = utilityRef.current?.contains(document.activeElement);
+        setUtilityHidden(delta > 0 && !utilityHasFocus);
+        anchorY = y;
+      }
+      frameId = 0;
+    };
+    const onScroll = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, []);
   useLayoutEffect(() => {
     if (!headerRef.current) return;
-    const updateHeight = () =>
+    const updateHeight = () => {
       document.documentElement.style.setProperty(
         "--site-header-height",
         `${headerRef.current.offsetHeight}px`,
       );
+      headerRef.current.style.setProperty(
+        "--utility-height",
+        `${utilityRef.current?.offsetHeight || 0}px`,
+      );
+    };
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
     observer.observe(headerRef.current);
@@ -84,7 +119,11 @@ const NavItem = () => {
   return (
     <header
       ref={headerRef}
-      className="fixed right-0 top-0 z-50 w-full text-gray-800"
+      className="fixed right-0 top-0 z-50 w-full text-gray-800 transition-transform duration-300 ease-out motion-reduce:transition-none"
+      style={{
+        transform: utilityHidden ? "translateY(calc(-1 * var(--utility-height, 0px)))" : "translateY(0)",
+        "--site-visible-header-height": utilityHidden ? "80px" : "var(--site-header-height, 240px)",
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           closeMenus();
@@ -92,7 +131,7 @@ const NavItem = () => {
         }
       }}
     >
-      <div data-home-utility>
+      <div ref={utilityRef} data-home-utility inert={utilityHidden ? "" : undefined}>
         <div className="bg-[#005ab0] text-white">
           <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 px-4 py-1 sm:px-8 lg:px-12">
             <p className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
@@ -175,7 +214,7 @@ const NavItem = () => {
           <nav
             id="primary-navigation"
             style={{
-              maxHeight: "calc(100dvh - var(--site-header-height, 240px))",
+              maxHeight: "calc(100dvh - var(--site-visible-header-height, 240px))",
             }}
             className={`${
               showMenu
@@ -270,7 +309,7 @@ const NavItem = () => {
 const MegaMenu = ({ children }) => (
   <div className="bg-white py-2 lg:absolute lg:right-0 lg:top-20 lg:w-full lg:border-t lg:border-gray-500 lg:px-16 lg:py-4 lg:shadow-md">
     <ul
-      className="relative grid lg:max-h-[calc(100dvh-var(--site-header-height,240px)-32px)] grid-cols-1 gap-1 overflow-y-auto rounded-xl p-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-2 lg:p-6 xl:grid-cols-6"
+      className="relative grid lg:max-h-[calc(100dvh-var(--site-visible-header-height,240px)-32px)] grid-cols-1 gap-1 overflow-y-auto rounded-xl p-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-2 lg:p-6 xl:grid-cols-6"
       style={{
         backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95)), url('/images/img_mental_health/hero/teletherapy.webp')`,
         backgroundSize: "cover",
