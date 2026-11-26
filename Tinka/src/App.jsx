@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import CookieConsent from "react-cookie-consent";
 import NavItem from "./components/NavItem";
 import Footer from "./components/Footer";
@@ -100,22 +100,37 @@ function App() {
       </div>
       <CareFinderExitPrompt />
 
-      {/* Tailwind-Styled Cookie Banner */}
       <CookieConsent
         location="bottom"
-        buttonText="Accept"
-        declineButtonText="Reject"
+        buttonText="Accept all"
+        declineButtonText="Reject optional"
         enableDeclineButton
         cookieName="CookieConsent"
         disableStyles
-        containerClasses="fixed inset-x-0 bottom-0 z-50 flex max-h-[32vh] w-full flex-col gap-2 overflow-y-auto border-t border-white/10 bg-gray-800 px-3 py-3 text-white shadow-lg sm:max-h-none sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:overflow-visible sm:px-5 sm:py-4"
-        contentClasses="min-w-0 text-xs leading-5 text-white sm:max-w-2xl sm:flex-1 sm:text-sm sm:leading-6"
-        buttonWrapperClasses="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:flex-row sm:gap-3"
-        buttonClasses="w-full whitespace-nowrap rounded-md bg-yellow-400 px-3 py-2 text-sm font-semibold text-[#06192f] transition hover:bg-yellow-300 sm:w-auto sm:px-5"
-        declineButtonClasses="w-full whitespace-nowrap rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-red-500 sm:w-auto sm:px-5"
+        disableButtonStyles
+        containerClasses="cookie-banner"
+        contentClasses="cookie-banner__content"
+        buttonWrapperClasses="cookie-banner__actions"
+        buttonClasses="cookie-banner__button cookie-banner__button--accept"
+        declineButtonClasses="cookie-banner__button cookie-banner__button--reject"
+        ariaAcceptLabel="Accept all cookies"
+        ariaDeclineLabel="Reject optional cookies"
         onDecline={() => {}}
       >
-        This website uses cookies to improve your experience.
+        <div className="cookie-banner__message">
+          <span className="cookie-banner__icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3 4 6v6c0 4.5 8 9 8 9s8-4.5 8-9V6l-8-3Z" />
+            </svg>
+          </span>
+          <div>
+            <h2 className="cookie-banner__title">Your privacy matters</h2>
+            <p className="cookie-banner__description">
+              We use cookies to improve your experience. You can accept or reject optional cookies.
+            </p>
+            <Link className="cookie-banner__policy" to="/policy">Privacy policy</Link>
+          </div>
+        </div>
       </CookieConsent>
     </>
   );

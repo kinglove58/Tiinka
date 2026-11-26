@@ -59,3 +59,44 @@
     }
   }
 }
+
+/* Floating cookie consent card. */
+.cookie-banner {
+  position: fixed;
+  z-index: 50;
+  inset-inline: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1200px;
+  max-height: calc(100dvh - 32px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: 20px;
+  border: 1px solid #9fc8ee;
+  border-radius: 20px;
+  background: #fff;
+  color: #06192f;
+  box-shadow: 0 12px 40px rgb(6 25 47 / 16%);
+}
+.cookie-banner__content { min-width: 0; flex: 1; }
+.cookie-banner__message { display: flex; align-items: flex-start; gap: 16px; }
+.cookie-banner__icon { display: flex; flex: 0 0 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: #e5f4ff; color: #005ab0; }
+.cookie-banner__title { margin: 0 0 6px; font-size: 20px; line-height: 1.3; font-weight: 750; }
+.cookie-banner__description { margin: 0; color: #475569; font-size: 14px; line-height: 1.6; }
+.cookie-banner__policy { display: inline-block; margin-top: 6px; color: #005ab0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-banner__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cookie-banner__button { min-height: 48px; padding: 12px 14px; border: 1px solid #005ab0; border-radius: 10px; font-size: 14px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; }
+.cookie-banner__button--accept { background: #005ab0; color: #fff; }
+.cookie-banner__button--accept:hover { background: #00427f; }
+.cookie-banner__button--reject { background: #fff; color: #06192f; }
+.cookie-banner__button--reject:hover { background: #eef6fd; }
+.cookie-banner__button:focus-visible, .cookie-banner__policy:focus-visible { outline: 3px solid #005ab0; outline-offset: 4px; }
+@media (min-width: 1024px) {
+  .cookie-banner { inset-inline: 24px; bottom: 24px; flex-direction: row; align-items: center; gap: 32px; padding: 24px; }
+  .cookie-banner__icon { flex-basis: 60px; height: 60px; }
+  .cookie-banner__actions { flex-shrink: 0; }
+  .cookie-banner__button { min-width: 160px; padding-inline: 20px; }
+  .cookie-banner__title { font-size: 24px; }
+}
