@@ -100,3 +100,11 @@
   .cookie-banner__button { min-width: 160px; padding-inline: 20px; }
   .cookie-banner__title { font-size: 24px; }
 }
+@keyframes care-question-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.care-question-enter { animation: care-question-enter 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .care-question-enter { animation: none; }
+}
