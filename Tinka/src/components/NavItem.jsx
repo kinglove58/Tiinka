@@ -135,10 +135,10 @@ const NavItem = () => {
                 </a>
               </div>
             ))}
-            <div className="mt-2 flex items-center justify-between gap-3 sm:mt-0 lg:border-l lg:border-[#d7e7f5] lg:pl-5">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-3 sm:mt-0 sm:flex-nowrap lg:border-l lg:border-[#d7e7f5] lg:pl-5">
               <GoogleReviewBadge theme="light" className="shrink-0 !rounded-none !border-0 !bg-transparent !px-0 !shadow-none" />
               <button type="button" onClick={() => setShowAllLocations((isOpen) => !isOpen)} aria-expanded={showAllLocations}
-                className="min-h-10 rounded-sm text-xs font-semibold text-[#005ab0] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 sm:hidden">
+                className="min-h-12 w-full rounded-lg border border-[#9fc8ee] bg-[#eef6fd] px-4 py-3 text-base font-semibold text-[#005ab0] hover:bg-[#e0effc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:hidden">
                 {showAllLocations ? "Hide locations" : "View all locations"}
               </button>
             </div>
