@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet";
-import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiPhoneCall } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiChevronRight, FiPhoneCall } from "react-icons/fi";
 import BookingLink from "../../components/BookingLink";
 import serviceData from "../services/serviceData";
 import {
@@ -127,7 +127,7 @@ const CareFinder = () => {
               Tell us a little about what you need
             </h1>
             <p className="mt-4 max-w-2xl leading-7 text-slate-700">
-              Share the kind of support you&apos;re looking for, then explore up to 20 tailored
+              Share the kind of support you&apos;re looking for, then explore tailored
               questions, one at a time. You can go back or skip optional questions. Your answers stay in this browser tab and are not sent with your contact details.
             </p>
             <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950">
@@ -226,7 +226,7 @@ const CareFinder = () => {
           <>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[#005ab0]">
               <p>{currentQuestion.section}</p>
-              <p aria-live="polite">Question {questionIndex + 1} of {questions.length} <span className="font-normal text-slate-500">· Up to 20</span></p>
+
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#dbeaf7]" role="progressbar" aria-label="Questionnaire progress" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}>
               <div className="h-full rounded-full bg-[#005ab0] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} />
@@ -237,14 +237,14 @@ const CareFinder = () => {
                 {currentQuestion.helper || "Take your time. Choose what feels closest to your experience."}
                 {currentQuestion.multiple && " You can choose more than one."}
               </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2" role="group" aria-labelledby="care-question-title" aria-describedby="care-question-helper">
+              <div className="mt-6 grid gap-3" role="group" aria-labelledby="care-question-title" aria-describedby="care-question-helper">
                 {currentQuestion.options.map(option => {
                   const selected = Array.isArray(currentAnswer) ? currentAnswer.includes(option.value) : currentAnswer === option.value;
                   return (
                     <button type="button" key={option.value} aria-pressed={selected} onClick={() => selectAnswer(option.value)}
                       className={`flex min-h-16 items-center justify-between gap-3 rounded-xl border-2 px-4 py-4 text-left text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005ab0] ${selected ? "border-[#005ab0] bg-[#eef6fd] text-[#005ab0]" : "border-[#dce7f0] bg-white text-[#123456] hover:border-[#9fc8ee] hover:bg-[#f6faff]"}`}>
-                      <span>{option.label}</span>
                       <span className={`flex h-6 w-6 shrink-0 items-center justify-center border ${currentQuestion.multiple ? "rounded-md" : "rounded-full"} ${selected ? "border-[#005ab0] bg-[#005ab0] text-white" : "border-slate-300"}`} aria-hidden="true">{selected && <FiCheckCircle size={16} />}</span>
+                      <span className="flex-1">{option.label}</span>
                     </button>
                   );
                 })}
@@ -255,12 +255,20 @@ const CareFinder = () => {
                 <FiArrowLeft aria-hidden="true" /> Back
               </button>
               <div className="flex items-center gap-3">
-                {!currentQuestion.required && <button type="button" onClick={() => nextQuestion(true)} className="min-h-12 rounded-lg px-3 text-sm font-semibold text-slate-600 underline underline-offset-4 focus-visible:outline focus-visible:outline-2">Skip</button>}
+
                 <button type="button" disabled={!hasAnswer} onClick={() => nextQuestion()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#005ab0] px-5 font-bold text-white hover:bg-[#00427f] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005ab0]">
                   {questionIndex === questions.length - 1 ? "See my summary" : "Continue"}<FiArrowRight aria-hidden="true" />
                 </button>
               </div>
             </div>
+            {!currentQuestion.required && (
+              <div className="mt-2 text-center">
+                <button type="button" onClick={() => nextQuestion(true)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-[#005ab0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005ab0]">
+                  Skip this question <FiChevronRight aria-hidden="true" />
+                </button>
+                <p className="text-xs leading-5 text-slate-500">You can skip any optional question.</p>
+              </div>
+            )}
             <p className="mt-4 text-xs leading-5 text-slate-500">This is a care guide, not a diagnosis. You can leave at any time. Answers are not saved after you reload or leave this page.</p>
           </>
         )}
