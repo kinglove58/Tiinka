@@ -417,7 +417,19 @@ const getBlogRoutes = async () => {
 };
 
 const getRoutes = async () => {
-  const routes = [...getStaticAndServiceRoutes(), ...(await getBlogRoutes())];
+  const routes = [
+    ...getStaticAndServiceRoutes(),
+    ...(await getBlogRoutes()),
+    // Interactive, non-indexable routes still need a server-rendered entry file.
+    // They deliberately remain outside the public search sitemap.
+    {
+      path: "/care-finder",
+      title: "Find Your Care Path | Tinka Health Services",
+      description: "Explore care options with the Tinka Health Services Care Finder. This guide does not provide a diagnosis or emergency support.",
+      h1: "Find Your Care Path",
+      robots: "noindex,nofollow",
+    },
+  ];
   const seen = new Set();
   return routes.filter((route) => {
     if (seen.has(route.path)) return false;

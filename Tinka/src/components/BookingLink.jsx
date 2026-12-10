@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useNavigate } from "react-router-dom";
 import { trackBookingStartedConversion } from "../utils/googleAdsTracking";
 
 const BookingLink = ({
@@ -8,6 +9,8 @@ const BookingLink = ({
   href = "/booking",
   target = "_self",
 }) => {
+  const navigate = useNavigate();
+
   // If the consumer provides a text- or bg- utility, prefer that instead of defaults
   const hasTextUtility = /\btext-[^\s!]+/.test(className);
   const hasBgUtility = /\bbg-[^\s!]+/.test(className);
@@ -40,7 +43,7 @@ const BookingLink = ({
         onClick?.(event);
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !href.startsWith("/booking") || target !== "_self") return;
         event.preventDefault();
-        trackBookingStartedConversion(href);
+        trackBookingStartedConversion(href, navigate);
       }}
       className={classes}
     >

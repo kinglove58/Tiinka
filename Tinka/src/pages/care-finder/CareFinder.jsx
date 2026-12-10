@@ -305,7 +305,7 @@ const CareFinder = () => {
             <p className="mt-4 text-sm leading-6 text-slate-600">Your questionnaire answers have not been sent to our team. You can discuss this summary at your appointment. Availability and suitability of care are confirmed by the provider.</p>
             <button type="button" onClick={() => { setQuestionIndex(0); setStep("questions"); }} className="mt-4 min-h-11 rounded-lg font-semibold text-[#005ab0] underline underline-offset-4">Review my answers</button>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <BookingLink href="/booking?source=care-finder" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#005ab0] px-6 font-bold text-white hover:bg-[#00427f]">
+              <BookingLink href="/booking" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#005ab0] px-6 font-bold text-white hover:bg-[#00427f]">
                 Book an Appointment
               </BookingLink>
               <a href="tel:+14432956600" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#9fc8ee] px-6 font-bold text-[#005ab0] hover:bg-[#eef6fd]">
