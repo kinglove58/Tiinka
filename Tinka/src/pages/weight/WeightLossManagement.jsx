@@ -17,7 +17,7 @@ import CanonicalLink from "../../components/CanonicalLink";
 const BASE_URL = "https://tinkahealthservices.com";
 const PAGE_PATH = "/weight-loss-management";
 const PAGE_URL = `${BASE_URL}${PAGE_PATH}`;
-const HERO_IMAGE = "/images/services/weight-loss-management-hero.png";
+const HERO_IMAGE = "/images/services/weight-loss-management-hero.webp";
 const HERO_IMAGE_URL = `${BASE_URL}${HERO_IMAGE}`;
 
 const supportItems = [

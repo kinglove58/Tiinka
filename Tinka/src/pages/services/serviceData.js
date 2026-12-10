@@ -80,7 +80,7 @@ const servicesDataList = [
     metaDescription:
       "Weight loss management with telehealth visits, lifestyle planning, clinical guidance, and follow-up care in Maryland, DC, and Virginia.",
     priority: "0.9",
-    image: "/images/services/weight-loss-management-hero.png",
+    image: "/images/services/weight-loss-management-hero.webp",
     imageAlt:
       "Telehealth weight loss management visit with clinician support",
     id_sub:
