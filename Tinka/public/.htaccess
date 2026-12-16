@@ -28,6 +28,12 @@ RewriteRule ^(.*)$ https://tinkahealthservices.com/conditions [L,R=301]
 RewriteCond %{REQUEST_URI} ^/panic-disorder/panic-disorder-symptoms\.htm$ [NC]
 RewriteRule ^(.*)$ https://tinkahealthservices.com/panic-disorder/default.htm [L,R=301]
 
+# Preserve links to the former agoraphobia articles when publishing the cluster.
+RewriteRule ^agoraphobia/(agoraphobia-signs-and-symptoms|agoraphobia-symptoms)\.htm$ /agoraphobia/common-signs-and-symptoms-of-agoraphobia.htm [R=301,L,NC]
+RewriteRule ^agoraphobia/agoraphobia-in-daily-life\.htm$ /agoraphobia/agoraphobia-and-daily-life.htm [R=301,L,NC]
+RewriteRule ^agoraphobia/agoraphobia-follow-up-care\.htm$ /agoraphobia/creating-a-care-plan-for-agoraphobia.htm [R=301,L,NC]
+RewriteRule ^agoraphobia/telehealth-care-for-agoraphobia\.htm$ /agoraphobia/telehealth-care-for-agoraphobia-in-maryland-dc-and-virginia.htm [R=301,L,NC]
+
 # Prevent direct indexing of generated helper files.
 RewriteCond %{THE_REQUEST} \s/+seo-pages/([^\s?]+)\.html [NC]
 RewriteRule ^seo-pages/(.+)\.html$ https://tinkahealthservices.com/$1 [L,R=301]

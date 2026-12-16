@@ -363,7 +363,10 @@ const applySeo = (template, route, allRoutes = []) => {
 
 const extractBlogs = async () => {
   try {
-    const response = await axios.get(BLOG_API_URL);
+    const response = await axios.get(BLOG_API_URL, {
+      timeout: 15000,
+      signal: AbortSignal.timeout(15000),
+    });
     const data = response.data;
     if (Array.isArray(data)) return data;
     if (Array.isArray(data?.blogs)) return data.blogs;

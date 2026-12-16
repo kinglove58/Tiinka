@@ -247,7 +247,10 @@ async function generateSitemap() {
     let blogs = [];
     let blogApiUnavailable = false;
     try {
-      const response = await axios.get(BLOG_API_URL);
+      const response = await axios.get(BLOG_API_URL, {
+        timeout: 15000,
+        signal: AbortSignal.timeout(15000),
+      });
       if (Array.isArray(response.data)) {
         blogs = response.data;
       } else if (response.data && Array.isArray(response.data.blogs)) {
