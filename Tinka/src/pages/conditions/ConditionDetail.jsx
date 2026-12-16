@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowRight, FiShield } from "react-icons/fi";
@@ -32,19 +32,27 @@ const getAbsoluteImage = (image) => {
 
 const ConditionDetail = () => {
   const { slug } = useParams();
-  const baseCondition = getConditionHub(slug);
+  const baseCondition = useMemo(() => getConditionHub(slug), [slug]);
   const [fetchedCondition, setFetchedCondition] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+    setFetchedCondition(null);
     if (baseCondition && !baseCondition.body) {
       const jsonSlug = baseCondition.sanitySlug || baseCondition.slug;
       if (jsonSlug && baseCondition._id) {
-        fetch(`/data/conditions/${jsonSlug}.json`)
-          .then(res => res.json())
+        fetch(`/data/conditions/${jsonSlug}.json`, { signal: controller.signal })
+          .then(res => {
+            if (!res.ok) throw new Error(`Condition request failed: ${res.status}`);
+            return res.json();
+          })
           .then(data => setFetchedCondition(data))
-          .catch(err => console.error("Failed to load full condition data", err));
+          .catch(err => {
+            if (err.name !== "AbortError") console.error("Failed to load full condition data", err);
+          });
       }
     }
+    return () => controller.abort();
   }, [baseCondition]);
 
   const condition = fetchedCondition ? { ...baseCondition, ...fetchedCondition } : baseCondition;

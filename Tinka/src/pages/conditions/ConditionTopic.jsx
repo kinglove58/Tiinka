@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -32,16 +32,22 @@ const getAbsoluteImage = (image) => {
 
 const ConditionTopic = () => {
   const { slug, topicSlug } = useParams();
-  const baseResult = getConditionTopic(slug, topicSlug);
+  const baseResult = useMemo(() => getConditionTopic(slug, topicSlug), [slug, topicSlug]);
   const [fetchedResult, setFetchedResult] = useState(null);
 
   useEffect(() => {
-    if (baseResult && baseResult.topic && !baseResult.topic.body) {
+    const controller = new AbortController();
+    setFetchedResult(null);
+    // Card models include a summary paragraph; fetch the full CMS article body.
+    if (baseResult?.condition?._id) {
       const baseCondition = baseResult.condition;
       const jsonSlug = baseCondition.sanitySlug || baseCondition.slug;
       if (jsonSlug && baseCondition._id) {
-        fetch(`/data/conditions/${jsonSlug}.json`)
-          .then(res => res.json())
+        fetch(`/data/conditions/${jsonSlug}.json`, { signal: controller.signal })
+          .then(res => {
+            if (!res.ok) throw new Error(`Condition request failed: ${res.status}`);
+            return res.json();
+          })
           .then(data => {
             const fullCondition = { ...baseCondition, ...data };
             const normalizedTopicSlug = createConditionSlug(topicSlug);
@@ -59,9 +65,12 @@ const ConditionTopic = () => {
               setFetchedResult({ condition: fullCondition, section: fullSection, topic: fullTopic });
             }
           })
-          .catch(err => console.error("Failed to load full topic data", err));
+          .catch(err => {
+            if (err.name !== "AbortError") console.error("Failed to load full topic data", err);
+          });
       }
     }
+    return () => controller.abort();
   }, [baseResult, topicSlug]);
 
   const result = fetchedResult || baseResult;
