@@ -37,6 +37,8 @@ export const getPortableBlockHeading = (block = {}) => {
     return { level: 2, text: rawText.replace(/^#\s*/, "").trim() };
   }
 
+  if (block.style === "h2" && rawText.length > 160) return null;
+
   if (block.style === "h2") {
     return { level: 2, text: rawText.replace(/^##\s*/, "").trim() };
   }
